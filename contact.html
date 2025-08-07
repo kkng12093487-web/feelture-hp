@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feelture | ご予約・お問い合わせ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">feelture</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="about.html">feeltureについて</a></li>
+                    <li><a href="index.html#rooms">会議室</a></li>
+                    <li><a href="index.html#price">料金</a></li>
+                    <li><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="contact-form" class="section contact-form">
+            <div class="container">
+                <h2 class="section-title fade-in-left"><span>ご予約</span>・お問い合わせ</h2>
+                <p class="section-text fade-in-right">
+                    ご予約やサービスに関するご質問は、以下のフォームよりお気軽にお問い合わせください。<br>
+                    担当者より2営業日以内にご連絡差し上げます。
+                </p>
+
+                <form action="#" method="post" class="contact-form-container fade-in-left">
+                    <div class="form-group">
+                        <label for="name">お名前 <span class="required">必須</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">会社名</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">メールアドレス <span class="required">必須</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tel">電話番号</label>
+                        <input type="tel" id="tel" name="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="inquiry">お問い合わせ内容 <span class="required">必須</span></label>
+                        <textarea id="inquiry" name="inquiry" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">送信する</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 feelture. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeInElements = document.querySelectorAll('.fade-in-left, .fade-in-right');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        fadeInElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+    </script>
+
+</body>
+</html>

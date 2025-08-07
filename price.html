@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feelture | 料金プラン</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">feelture</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="about.html">feeltureについて</a></li>
+                    <li><a href="rooms.html">会議室</a></li>
+                    <li><a href="price.html">料金</a></li>
+                    <li><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="price-all" class="section price-all">
+            <div class="container">
+                <h2 class="section-title fade-in-left"><span>料金</span>プラン</h2>
+                <p class="section-text fade-in-right">
+                    すべての会議室が1時間あたり**2,000円**からご利用いただけます。<br>
+                    ご予算や利用時間に合わせて、お得なプランをご用意しました。
+                </p>
+
+                <div class="price-list fade-in-left">
+                    <div class="price-item">
+                        <h3>スタンダードプラン</h3>
+                        <p class="price-value">1時間 / <span>2,000円</span></p>
+                        <ul>
+                            <li>どの会議室でもご利用可能</li>
+                            <li>1時間単位での利用</li>
+                            <li>延長も1時間単位で可能</li>
+                        </ul>
+                        <a href="contact.html" class="btn">ご予約はこちら</a>
+                    </div>
+                    <div class="price-item recommended">
+                        <h3>お得な4時間パック</h3>
+                        <p class="price-value">4時間 / <span>7,000円</span></p>
+                        <ul>
+                            <li>長時間利用に最適</li>
+                            <li>4時間まとめて予約でお得</li>
+                            <li>延長も可能です</li>
+                        </ul>
+                        <a href="contact.html" class="btn">ご予約はこちら</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 feelture. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeInElements = document.querySelectorAll('.fade-in-left, .fade-in-right');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        fadeInElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+    </script>
+
+</body>
+</html>

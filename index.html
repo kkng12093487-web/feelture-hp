@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レンタル会議室 feelture</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">feelture</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="about.html">feeltureについて</a></li>
+                    <li><a href="rooms.html">会議室</a></li>
+                    <li><a href="price.html">料金</a></li>
+                    <li><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title fade-in-left">あなたのビジネスに<br>最適な空間を。</h2>
+                <p class="hero-subtitle fade-in-right">feeltureのレンタル会議室で、<br>新たなアイデアと可能性が生まれます。</p>
+                <a href="rooms.html" class="btn fade-in-left">会議室を見る</a>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <h3 class="section-title fade-in-left"><span>feelture</span>について</h3>
+                <p class="section-text fade-in-right">
+                    私たちは、柔軟な働き方をサポートするため、快適で機能的なレンタル会議室を提供しています。<br>
+                    少人数のミーティングから大規模なセミナーまで、様々な用途に対応できる空間をご用意しております。
+                </p>
+                <p class="section-text fade-in-left">
+                    お客様のビジネスの成功を、feeltureの空間が後押しします。
+                </p>
+            </div>
+        </section>
+
+        <section id="rooms" class="section rooms">
+            <div class="container">
+                <h3 class="section-title fade-in-left"><span>会議室</span>一覧</h3>
+                <p class="section-text fade-in-right">
+                    用途に合わせてお選びいただける、多様な会議室をご用意しました。
+                </p>
+                <div class="room-list">
+                    <div class="room-item fade-in-left">
+                        <img src="https://via.placeholder.com/600x400.png?text=Room+A" alt="会議室A" class="room-image">
+                        <div class="room-content">
+                            <h4>Room A</h4>
+                            <p>収容人数：4名</p>
+                            <p>プロジェクター、ホワイトボード完備。少人数のミーティングに最適です。</p>
+                            <a href="rooms.html" class="btn-small">詳細を見る</a>
+                        </div>
+                    </div>
+                    <div class="room-item fade-in-right">
+                        <img src="https://via.placeholder.com/600x400.png?text=Room+B" alt="会議室B" class="room-image">
+                        <div class="room-content">
+                            <h4>Room B</h4>
+                            <p>収容人数：8名</p>
+                            <p>Web会議に最適なモニターと高速Wi-Fi完備。大人数の打合せにも対応可能です。</p>
+                            <a href="rooms.html" class="btn-small">詳細を見る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="price" class="section price">
+            <div class="container">
+                <h3 class="section-title fade-in-left"><span>料金</span>プラン</h3>
+                <p class="section-text fade-in-right">
+                    すべての会議室が1時間あたり**2,000円**からご利用いただけます。
+                </p>
+                <p class="section-text fade-in-left">
+                    長時間の利用に便利な、お得なパック料金もございます。<br>
+                    詳細はご予約時にお問い合わせください。
+                </p>
+                <a href="price.html" class="btn fade-in-right">料金プランの詳細を見る</a>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="container">
+                <h3 class="section-title fade-in-left"><span>ご予約</span>・お問い合わせ</h3>
+                <p class="section-text fade-in-right">
+                    ご予約は以下のフォームから承っております。<br>
+                    空室状況やご質問など、お気軽にお問い合わせください。
+                </p>
+                <a href="contact.html" class="btn fade-in-left">予約フォームへ</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 feelture. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeInElements = document.querySelectorAll('.fade-in-left, .fade-in-right');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        fadeInElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+    </script>
+
+</body>
+</html>

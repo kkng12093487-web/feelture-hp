@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feelture | feeltureについて</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">feelture</a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="about.html">feeltureについて</a></li>
+                    <li><a href="index.html#rooms">会議室</a></li>
+                    <li><a href="index.html#price">料金</a></li>
+                    <li><a href="index.html#contact">ご予約</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="about-us" class="section about-us">
+            <div class="container">
+                <h2 class="section-title fade-in-left"><span>代表</span>挨拶</h2>
+                <div class="ceo-message">
+                    <img src="https://via.placeholder.com/200x200.png?text=CEO+Photo" alt="代表者写真" class="ceo-photo fade-in-right">
+                    <div class="ceo-text fade-in-left">
+                        <p>
+                            この度は、弊社のウェブサイトをご覧いただき、誠にありがとうございます。私たちは、お客様のビジネスを成功に導くための最適な空間を提供することを目指しております。
+                        </p>
+                        <p>
+                            現代社会において、働き方は多様化し、柔軟なミーティングスペースの需要が高まっています。feeltureは、単なる会議室の貸し出しに留まらず、新たなアイデアが生まれ、活発な議論が交わされる「創造の場」を提供することで、お客様の事業の発展に貢献してまいります。
+                        </p>
+                        <p>
+                            今後とも、feeltureをご愛顧いただけますよう、心よりお願い申し上げます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="company-profile" class="section company-profile">
+            <div class="container">
+                <h2 class="section-title fade-in-left"><span>会社</span>概要</h2>
+                <table class="company-profile-table fade-in-right">
+                    <tr>
+                        <th>会社名</th>
+                        <td>株式会社feelture</td>
+                    </tr>
+                    <tr>
+                        <th>所在地</th>
+                        <td>〒000-0000 東京都〇〇区〇〇1-2-3</td>
+                    </tr>
+                    <tr>
+                        <th>設立</th>
+                        <td>2024年4月1日</td>
+                    </tr>
+                    <tr>
+                        <th>資本金</th>
+                        <td>1,000万円</td>
+                    </tr>
+                    <tr>
+                        <th>事業内容</th>
+                        <td>レンタル会議室の運営</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 feelture. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeInElements = document.querySelectorAll('.fade-in-left, .fade-in-right');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        fadeInElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+    </script>
+
+</body>
+</html>
